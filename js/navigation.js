@@ -51,7 +51,8 @@ let navState = {
 function pushHash(hash) {
   const h = hash ? '#' + hash : '#';
   if (window.location.hash !== h) {
-    history.pushState(null, '', h);
+    // <base href="/"> yüzünden sadece '#...' vermek /de/ yolunu siler — yolu koru
+    history.pushState(null, '', window.location.pathname + window.location.search + h);
   }
 }
 

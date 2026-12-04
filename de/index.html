@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tüm yollar site köküne göre çözülür — /en/, /de/, /tr/ klasörlerindeki kopyalar da çalışsın -->
+  <base href="/">
+  <title>Ulas Yener</title>
+
+  <!-- Preload kritik kaynaklar -->
+  <!-- GLB: crossorigin kaldırıldı — GLTFLoader'la header uyumsuzluğu önlenir -->
+  <link rel="preload" href="Terrain.glb" as="fetch">
+
+  <!-- Glitch GIF'leri preload — ilk geçişte boş/geç görünme sorunu giderildi -->
+  <link rel="preload" href="images/glitch-0.gif" as="image">
+  <link rel="preload" href="images/glitch-1.gif" as="image">
+  <link rel="preload" href="images/glitch-2.gif" as="image">
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <!-- Fonts: gstatic crossorigin eklendi — preconnect boşa gitmez -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/panels.css">
+</head>
+<body>
+
+  <canvas id="c" style="opacity:0;transition:opacity 0.8s ease;"></canvas>
+  <canvas id="grain"></canvas>
+
+  <!-- Kimlik -->
+  <div id="ov">
+    <div id="name">ULAŞ YENER</div>
+    <div id="sub"></div>
+  </div>
+
+  <!-- Ana menü -->
+  <div id="menu">
+    <a id="wb" data-i18n>Works</a>
+    <a id="ab" data-i18n>Academic</a>
+    <a id="abtb" data-i18n>About</a>
+    <a id="cb" data-i18n>Contact</a>
+  </div>
+
+  <!-- Dil seçici -->
+  <div id="lang-switch">
+    <a data-lang="en">EN</a><span>&middot;</span><a data-lang="de">DE</a><span>&middot;</span><a data-lang="tr">TR</a>
+  </div>
+
+  <!-- Sosyal linkler -->
+  <div id="social">
+    <a href="https://behance.net/ulasynr" target="_blank" lang="en">Behance</a>
+    <a href="https://vimeo.com/ulasyener" target="_blank" lang="en">Vimeo</a>
+    <a href="https://linkedin.com/in/ulasynr" target="_blank" lang="en">LinkedIn</a>
+    <a href="/#contact/contact" id="email-link" data-i18n>Email</a>
+  </div>
+
+  <!-- Panel kapsayıcı -->
+  <div id="panel-root"></div>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+  <!-- Three.js sahne -->
+  <script src="js/three/scene.js"></script>
+  <script src="js/three/terrain.js"></script>
+  <script src="js/three/grid.js?v=5"></script>
+  <script src="js/three/portraitField.js"></script>
+  <script src="js/three/panoramaViewer.js"></script>
+
+  <!-- Dil: çekirdek + sözlükler (navigasyondan önce yüklenmeli) -->
+  <script src="js/i18n/i18n.js"></script>
+  <script src="js/i18n/de.js"></script>
+  <script src="js/i18n/tr.js"></script>
+
+  <!-- Navigasyon: önce ortak çekirdek, sonra section'lar -->
+  <script src="js/navigation.js?v=2"></script>
+  <script src="js/sections/works.js?v=2"></script>
+  <script src="js/sections/academic.js"></script>
+  <script src="js/sections/about.js"></script>
+  <script src="js/sections/contact.js"></script>
+
+  <!-- Ana uygulama -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>

@@ -10,7 +10,15 @@ window.I18N_DICT = window.I18N_DICT || {};
 const I18N_LANGS = ['en', 'de', 'tr'];
 const I18N_HTML_LANG = { en: 'en', de: 'de', tr: 'tr' };
 
+// Dil sırası: adres yolu (/de/) → ?lang=de → tarayıcıda kayıtlı → İngilizce
+function _langFromPath() {
+  const seg = window.location.pathname.split('/').filter(Boolean)[0];
+  return I18N_LANGS.includes(seg) ? seg : null;
+}
+
 function _detectLang() {
+  const p = _langFromPath();
+  if (p) return p;
   try {
     const q = new URLSearchParams(window.location.search).get('lang');
     if (q && I18N_LANGS.includes(q)) return q;
@@ -99,11 +107,8 @@ function setLang(lang) {
   LANG = lang;
   try { localStorage.setItem('lang', lang); } catch (e) {}
 
-  // URL'de ?lang= tut — hash rotası korunur
-  const url = new URL(window.location.href);
-  if (lang === 'en') url.searchParams.delete('lang');
-  else url.searchParams.set('lang', lang);
-  history.replaceState(null, '', url.pathname + url.search + url.hash);
+  // Adresi /en/, /de/, /tr/ yap — hash rotası (#works/...) korunur
+  history.replaceState(null, '', '/' + lang + '/' + window.location.hash);
 
   // works.json önbelleğini sıfırla, yeni dilde tekrar kurulsun
   if (typeof _worksData !== 'undefined') _worksData = null;
@@ -120,6 +125,17 @@ function setLang(lang) {
     }
   });
 }
+
+// Geri/ileri tuşu farklı dilin adresine dönerse dili ona göre ayarla
+// (navigation.js'in popstate dinleyicisinden önce çalışır)
+window.addEventListener('popstate', () => {
+  const p = _langFromPath();
+  if (p && p !== LANG) {
+    LANG = p;
+    if (typeof _worksData !== 'undefined') _worksData = null;
+    applyStaticI18n();
+  }
+});
 
 document.addEventListener('DOMContentLoaded', () => {
   applyStaticI18n();
