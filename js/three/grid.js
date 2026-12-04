@@ -138,7 +138,7 @@ function buildGrid(items, onSelect, overlayTop, opts) {
 
     if (item.video) {
       const badge = document.createElement('div');
-      badge.textContent = '▶ PLAY';
+      badge.textContent = t('▶ PLAY');
       badge.style.cssText =
         'position:absolute;top:' + (COMPACT ? '5px' : '10px') + ';right:' + (COMPACT ? '5px' : '10px') + ';' +
         'font-family:"DM Mono",monospace;' +
@@ -325,15 +325,15 @@ function showVideoEmbed(project) {
       detailsEl.appendChild(div);
     }
 
-    if (project.year)        addRow('Year', project.year);
-    if (project.subtitle)    addRow('Format', project.subtitle);
-    if (project.location)    addRow('Location', project.location);
-    if (project.office)      addRow('Office', project.office);
-    if (project.firm)        addRow('Firm', project.firm);
-    if (project.description) addRow('Info', project.description);
-    if (project.credits && project.credits.length) addRow('Credits', project.credits.join(' / '));
-    if (project.exhibition && project.exhibition.length) addRow('Exhibition', project.exhibition.join(', '));
-    if (project.software)    addRow('Software', project.software);
+    if (project.year)        addRow(t('Year'), project.year);
+    if (project.subtitle)    addRow(t('Format'), project.subtitle);
+    if (project.location)    addRow(t('Location'), project.location);
+    if (project.office)      addRow(t('Office'), project.office);
+    if (project.firm)        addRow(t('Firm'), project.firm);
+    if (project.description) addRow(t('Info'), project.description);
+    if (project.credits && project.credits.length) addRow(t('Credits'), project.credits.join(' / '));
+    if (project.exhibition && project.exhibition.length) addRow(t('Exhibition'), project.exhibition.join(', '));
+    if (project.software)    addRow(t('Software'), project.software);
 
     let isOpen = false;
     function openPanel() {
@@ -445,15 +445,15 @@ function showVideoEmbed(project) {
       mobDetailsEl.appendChild(div);
     }
 
-    if (project.year)        addMobRow('Year', project.year);
-    if (project.subtitle)    addMobRow('Format', project.subtitle);
-    if (project.location)    addMobRow('Location', project.location);
-    if (project.office)      addMobRow('Office', project.office);
-    if (project.firm)        addMobRow('Firm', project.firm);
-    if (project.description) addMobRow('Info', project.description);
-    if (project.credits && project.credits.length) addMobRow('Credits', project.credits.join(' / '));
-    if (project.exhibition && project.exhibition.length) addMobRow('Exhibition', project.exhibition.join(', '));
-    if (project.software)    addMobRow('Software', project.software);
+    if (project.year)        addMobRow(t('Year'), project.year);
+    if (project.subtitle)    addMobRow(t('Format'), project.subtitle);
+    if (project.location)    addMobRow(t('Location'), project.location);
+    if (project.office)      addMobRow(t('Office'), project.office);
+    if (project.firm)        addMobRow(t('Firm'), project.firm);
+    if (project.description) addMobRow(t('Info'), project.description);
+    if (project.credits && project.credits.length) addMobRow(t('Credits'), project.credits.join(' / '));
+    if (project.exhibition && project.exhibition.length) addMobRow(t('Exhibition'), project.exhibition.join(', '));
+    if (project.software)    addMobRow(t('Software'), project.software);
 
     let mobIsOpen = false;
     function mobOpen() {

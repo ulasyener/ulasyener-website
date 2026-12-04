@@ -33,23 +33,28 @@
   <!-- Kimlik -->
   <div id="ov">
     <div id="name">ULAŞ YENER</div>
-    <div id="sub">Architect &middot; Media Artist &middot; PhD Researcher</div>
+    <div id="sub"></div>
   </div>
 
   <!-- Ana menü -->
   <div id="menu">
-    <a id="wb">Works</a>
-    <a id="ab">Academic</a>
-    <a id="abtb">About</a>
-    <a id="cb">Contact</a>
+    <a id="wb" data-i18n>Works</a>
+    <a id="ab" data-i18n>Academic</a>
+    <a id="abtb" data-i18n>About</a>
+    <a id="cb" data-i18n>Contact</a>
+  </div>
+
+  <!-- Dil seçici -->
+  <div id="lang-switch">
+    <a data-lang="en">EN</a><span>&middot;</span><a data-lang="de">DE</a><span>&middot;</span><a data-lang="tr">TR</a>
   </div>
 
   <!-- Sosyal linkler -->
   <div id="social">
-    <a href="https://behance.net/ulasynr" target="_blank">Behance</a>
-    <a href="https://vimeo.com/ulasyener" target="_blank">Vimeo</a>
-    <a href="https://linkedin.com/in/ulasynr" target="_blank">LinkedIn</a>
-    <a href="#contact/contact" id="email-link">Email</a>
+    <a href="https://behance.net/ulasynr" target="_blank" lang="en">Behance</a>
+    <a href="https://vimeo.com/ulasyener" target="_blank" lang="en">Vimeo</a>
+    <a href="https://linkedin.com/in/ulasynr" target="_blank" lang="en">LinkedIn</a>
+    <a href="#contact/contact" id="email-link" data-i18n>Email</a>
   </div>
 
   <!-- Panel kapsayıcı -->
@@ -65,6 +70,11 @@
   <script src="js/three/grid.js?v=5"></script>
   <script src="js/three/portraitField.js"></script>
   <script src="js/three/panoramaViewer.js"></script>
+
+  <!-- Dil: çekirdek + sözlükler (navigasyondan önce yüklenmeli) -->
+  <script src="js/i18n/i18n.js"></script>
+  <script src="js/i18n/de.js"></script>
+  <script src="js/i18n/tr.js"></script>
 
   <!-- Navigasyon: önce ortak çekirdek, sonra section'lar -->
   <script src="js/navigation.js?v=2"></script>

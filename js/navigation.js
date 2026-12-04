@@ -84,7 +84,7 @@ async function parseAndNavigate() {
         renderWorks();
         await showSubcategory(category, subcategory);
       } else {
-        const wData = await fetch('data/works.json').then(r => r.json());
+        const wData = await getWorksData();
         const wCat  = wData.categories.find(c => c.id === category);
         const wSub  = wCat?.subcategories?.find(s => s.id === subcategory);
         const nestedSubIds = wSub?.subcategories?.map(s => s.id) || [];
@@ -95,7 +95,7 @@ async function parseAndNavigate() {
           renderWorks();
           if (nestedProjectId) {
             await showNestedSubcategory(category, subcategory, project);
-            const proj = await fetch(`data/projects/${nestedProjectId}.json`).then(r => r.json()).catch(() => null);
+            const proj = await fetchProject(nestedProjectId).catch(() => null);
             if (proj) {
               const nestedSub = wSub.subcategories.find(s => s.id === project);
               openPhotoGridNested(proj, category, subcategory, project, wCat.label, wSub.label, nestedSub?.label || '');
@@ -107,7 +107,7 @@ async function parseAndNavigate() {
           clearPanel();
           renderWorks();
           await showSubcategory(category, subcategory);
-          const proj = await fetch(`data/projects/${project}.json`).then(r => r.json()).catch(() => null);
+          const proj = await fetchProject(project).catch(() => null);
           if (proj) {
             openPhotoGrid(proj, category, subcategory, wCat?.label || '', wSub?.label || '');
           }
@@ -122,8 +122,8 @@ async function parseAndNavigate() {
       renderAcademic();
       if (category) {
         const acSections = {
-          articles: { id: 'articles', label: 'Publications', subs: [{ id: 'essays', label: 'Essays' }, { id: 'reviews', label: 'Reviews' }, { id: 'writings', label: 'Writings' }] },
-          archive:  { id: 'archive',  label: 'Archive',      subs: [{ id: 'fremde-tueren', label: 'Fremde Türen / El Kapıları' }] }
+          articles: { id: 'articles', label: t('Publications'), subs: [{ id: 'essays', label: t('Essays') }, { id: 'reviews', label: t('Reviews') }, { id: 'writings', label: t('Writings') }] },
+          archive:  { id: 'archive',  label: t('Archive'),   subs: [{ id: 'fremde-tueren', label: 'Fremde Türen / El Kapıları' }] }
         };
         if (acSections[category]) showAcademicSection(acSections[category]);
       }
@@ -276,14 +276,14 @@ function renderProjectInfoPanel(project, startCollapsed) {
         mob.appendChild(div);
       }
 
-      if (project.year)           addMobRow('Year', project.year);
-      if (project.location)       addMobRow('Location', project.location);
-      if (project.office)         addMobRow('Office', project.office);
-      if (project.firm)           addMobRow('Firm', project.firm);
-      if (project.program)        addMobRow('Program', project.program);
+      if (project.year)           addMobRow(t('Year'), project.year);
+      if (project.location)       addMobRow(t('Location'), project.location);
+      if (project.office)         addMobRow(t('Office'), project.office);
+      if (project.firm)           addMobRow(t('Firm'), project.firm);
+      if (project.program)        addMobRow(t('Program'), project.program);
       if (project.responsibilities && project.responsibilities.length)
-        addMobRow('Role', project.responsibilities.join(', '));
-      if (project.description)    addMobRow('Info', project.description);
+        addMobRow(t('Role'), project.responsibilities.join(', '));
+      if (project.description)    addMobRow(t('Info'), project.description);
 
       const gridEl = ov.querySelector('div');
       ov.insertBefore(mob, gridEl);
@@ -350,20 +350,20 @@ function renderProjectInfoPanel(project, startCollapsed) {
     detailsEl.appendChild(row);
   }
 
-  if (project.year) addRow('Year', project.year);
-  const locationCol    = project.location ? { key: 'Location', val: project.location } : null;
+  if (project.year) addRow(t('Year'), project.year);
+  const locationCol    = project.location ? { key: t('Location'), val: project.location } : null;
   const coordinatesCol = project.coordinates && project.coordinates.length === 2
-    ? { key: 'Coordinates', val: project.coordinates[0].toFixed(2) + ', ' + project.coordinates[1].toFixed(2) }
+    ? { key: t('Coordinates'), val: project.coordinates[0].toFixed(2) + ', ' + project.coordinates[1].toFixed(2) }
     : null;
   if (locationCol || coordinatesCol) addDoubleRow(locationCol, coordinatesCol);
-  if (project.office)  addRow('Office', project.office);
-  if (project.firm)    addRow('Firm', project.firm);
-  if (project.program) addRow('Program', project.program);
+  if (project.office)  addRow(t('Office'), project.office);
+  if (project.firm)    addRow(t('Firm'), project.firm);
+  if (project.program) addRow(t('Program'), project.program);
   if (project.responsibilities && project.responsibilities.length)
-    addRow('Role', project.responsibilities.join(', '));
+    addRow(t('Role'), project.responsibilities.join(', '));
   if (project.coworkers && project.coworkers.length)
-    addRow('With', project.coworkers.join(', '));
-  if (project.description) addRow('Info', project.description);
+    addRow(t('With'), project.coworkers.join(', '));
+  if (project.description) addRow(t('Info'), project.description);
 
   document.body.appendChild(panel);
 
@@ -511,7 +511,7 @@ function openLightbox(images, startIndex, project) {
 
   const closeBtn = document.createElement('div');
   closeBtn.style.cssText = 'position:fixed;top:24px;right:32px;font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,0.35);cursor:pointer;z-index:901;transition:color 0.15s ease;';
-  closeBtn.textContent = 'Close';
+  closeBtn.textContent = t('Close');
   closeBtn.addEventListener('mouseenter', () => { closeBtn.style.color = 'rgba(255,255,255,0.9)'; });
   closeBtn.addEventListener('mouseleave', () => { closeBtn.style.color = 'rgba(255,255,255,0.35)'; });
 

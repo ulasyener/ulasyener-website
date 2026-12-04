@@ -126,3 +126,39 @@ letter-spacing: .28em;
   #menu a { font-size: 8px; letter-spacing: .12em; padding: 3px 4px; font-weight: 500; }
   #name   { letter-spacing: .22em; }
 }
+/* ─── Dil seçici (sağ üst) ───────────────────────────────────────────── */
+#lang-switch {
+  position: fixed;
+  top: 28px; right: 32px;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  animation: fi 1.2s ease 1.2s forwards;
+}
+#lang-switch a {
+  font-family: var(--f-sans);
+  font-size: 11px;
+  letter-spacing: .25em;
+  font-weight: 500;
+  color: rgba(0,0,0,0.38);
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 6px 2px;
+  transition: color .2s ease;
+}
+#lang-switch a:hover,
+#lang-switch a.active { color: rgba(0,0,0,1); }
+#lang-switch span {
+  font-family: var(--f-sans);
+  font-size: 11px;
+  color: rgba(0,0,0,0.25);
+}
+
+@media (max-width: 768px) {
+  /* Mobilde ana menü tüm genişliği kullanıyor — seçici menünün altına, sağa iner */
+  #lang-switch { top: 48px; right: 14px; gap: 4px; }
+  #lang-switch a, #lang-switch span { font-size: 9px; letter-spacing: .15em; }
+}

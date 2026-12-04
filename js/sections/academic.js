@@ -3,16 +3,16 @@ function renderAcademic() {
   const sections = [
     {
       id: 'articles',
-      label: 'Publications',
+      label: t('Publications'),
       subs: [
-        { id: 'essays',   label: 'Essays' },
-        { id: 'reviews',  label: 'Reviews' },
-        { id: 'writings', label: 'Writings' }
+        { id: 'essays',   label: t('Essays') },
+        { id: 'reviews',  label: t('Reviews') },
+        { id: 'writings', label: t('Writings') }
       ]
     },
     {
       id: 'archive',
-      label: 'Archive',
+      label: t('Archive'),
       subs: [
         { id: 'fremde-tueren', label: 'Fremde Türen / El Kapıları' }
       ]
@@ -25,7 +25,7 @@ function renderAcademic() {
 
   const label = document.createElement('div');
   label.className = 'sec-label sec-label--home';
-  label.textContent = 'Academic';
+  label.textContent = t('Academic');
   label.addEventListener('click', goHome);
   el.appendChild(label);
 
@@ -59,7 +59,7 @@ function showAcademicSection(section) {
     const el = document.createElement('div');
     el.className = 'panel';
     el.appendChild(makePanelNav([
-      { label: 'Academic', action: () => showSection('academic') },
+      { label: t('Academic'), action: () => showSection('academic') },
       { label: section.label }
     ]));
     const label = document.createElement('div');
@@ -69,7 +69,7 @@ function showAcademicSection(section) {
     el.appendChild(label);
     const empty = document.createElement('div');
     empty.className = 'empty-state';
-    empty.textContent = '— coming soon —';
+    empty.textContent = t('— coming soon —');
     el.appendChild(empty);
     root.appendChild(el);
   });
@@ -86,13 +86,13 @@ function showAcademicArticles(section) {
     el.className = 'panel';
 
     el.appendChild(makePanelNav([
-      { label: 'Academic', action: () => showSection('academic') },
-      { label: 'Publications' }
+      { label: t('Academic'), action: () => showSection('academic') },
+      { label: t('Publications') }
     ]));
 
     const label = document.createElement('div');
     label.className = 'sec-label sec-label--home';
-    label.textContent = 'Publications';
+    label.textContent = t('Publications');
     label.addEventListener('click', () => runGlitch(() => showSection('academic')));
     el.appendChild(label);
 
@@ -132,7 +132,7 @@ function showAcademicArticles(section) {
         } else {
           item.classList.add('is-open');
           arrow.innerHTML = '&#x2212;';
-          body.innerHTML  = `<div class="accordion-content"><p class="empty-state" style="margin-top:16px;text-align:left;">— coming soon —</p></div>`;
+          body.innerHTML  = `<div class="accordion-content"><p class="empty-state" style="margin-top:16px;text-align:left;">${t(t('— coming soon —'))}</p></div>`;
           body.style.maxHeight = body.scrollHeight + 'px';
         }
       }
@@ -158,7 +158,7 @@ function showArchiveSection(section) {
     el.className = 'panel';
 
     el.appendChild(makePanelNav([
-      { label: 'Academic', action: () => showSection('academic') },
+      { label: t('Academic'), action: () => showSection('academic') },
       { label: section.label }
     ]));
 
@@ -235,8 +235,8 @@ function showFremdeTueren(archiveSection) {
     el.className = 'panel';
 
     el.appendChild(makePanelNav([
-      { label: 'Academic', action: () => showSection('academic') },
-      { label: 'Archive',  action: () => showArchiveSection(archiveSection) },
+      { label: t('Academic'), action: () => showSection('academic') },
+      { label: t('Archive'),  action: () => showArchiveSection(archiveSection) },
       { label: 'Fremde Türen / El Kapıları' }
     ]));
 
@@ -250,7 +250,7 @@ function showFremdeTueren(archiveSection) {
     const story = document.createElement('div');
     story.className = 'category-item fremde-story-item';
     story.innerHTML = `
-      <div class="cat-label">Story &middot; Timeline</div>
+      <div class="cat-label">${t('Story · Timeline')}</div>
     `;
     story.addEventListener('click', () => openTimelineOverlay());
     el.appendChild(story);
@@ -259,7 +259,7 @@ function showFremdeTueren(archiveSection) {
       const secItem = document.createElement('div');
       secItem.className = 'category-item fremde-sec-item';
       secItem.innerHTML = `
-        <div class="cat-label">${sec.title}</div>
+        <div class="cat-label">${t(sec.title)}</div>
         <div class="fremde-sec-body"></div>
       `;
 
@@ -273,8 +273,8 @@ function showFremdeTueren(archiveSection) {
           const div = document.createElement('div');
           div.className = 'subcat-item';
           div.innerHTML = `
-            <div class="subcat-label">${item.label}</div>
-            <div class="cat-desc">${item.desc}</div>
+            <div class="subcat-label">${t(item.label)}</div>
+            <div class="cat-desc">${t(item.desc)}</div>
           `;
           div.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -315,15 +315,15 @@ function showFremdeTuerenSection(sec, archiveSection) {
     el.className = 'panel';
 
     el.appendChild(makePanelNav([
-      { label: 'Academic',                    action: () => showSection('academic') },
-      { label: 'Archive',                     action: () => showArchiveSection(archiveSection) },
+      { label: t('Academic'),                    action: () => showSection('academic') },
+      { label: t('Archive'),                     action: () => showArchiveSection(archiveSection) },
       { label: 'Fremde Türen / El Kapıları',  action: () => showFremdeTueren(archiveSection) },
-      { label: sec.title }
+      { label: t(sec.title) }
     ]));
 
     const label = document.createElement('div');
     label.className = 'sec-label sec-label--home';
-    label.textContent = sec.title;
+    label.textContent = t(sec.title);
     label.addEventListener('click', () => showFremdeTueren(archiveSection));
     el.appendChild(label);
 
@@ -334,8 +334,8 @@ function showFremdeTuerenSection(sec, archiveSection) {
       const div = document.createElement('div');
       div.className = 'subcat-item';
       div.innerHTML = `
-        <div class="subcat-label">${item.label}</div>
-        <div class="cat-desc">${item.desc}</div>
+        <div class="subcat-label">${t(item.label)}</div>
+        <div class="cat-desc">${t(item.desc)}</div>
       `;
       div.addEventListener('click', () => {
         if (sec.title === 'Works' && item.label === 'Web') { openDossierOverlay(); return; }
@@ -359,22 +359,22 @@ function showFremdeTuerenItem(item, sec, archiveSection) {
     el.className = 'panel';
 
     el.appendChild(makePanelNav([
-      { label: 'Academic',                    action: () => showSection('academic') },
-      { label: 'Archive',                     action: () => showArchiveSection(archiveSection) },
+      { label: t('Academic'),                    action: () => showSection('academic') },
+      { label: t('Archive'),                     action: () => showArchiveSection(archiveSection) },
       { label: 'Fremde Türen / El Kapıları',  action: () => showFremdeTueren(archiveSection) },
-      { label: sec.title,                     action: () => showFremdeTuerenSection(sec, archiveSection) },
-      { label: item.label }
+      { label: t(sec.title),                  action: () => showFremdeTuerenSection(sec, archiveSection) },
+      { label: t(item.label) }
     ]));
 
     const label = document.createElement('div');
     label.className = 'sec-label sec-label--home';
-    label.textContent = item.label;
+    label.textContent = t(item.label);
     label.addEventListener('click', () => showFremdeTuerenSection(sec, archiveSection));
     el.appendChild(label);
 
     const empty = document.createElement('div');
     empty.className = 'empty-state';
-    empty.textContent = '— coming soon —';
+    empty.textContent = t('— coming soon —');
     el.appendChild(empty);
 
     root.appendChild(el);
@@ -387,7 +387,7 @@ function openTimelineOverlay() {
   const ov = document.createElement('div');
   ov.className = 'timeline-overlay';
   ov.innerHTML =
-    '<button class="timeline-close" aria-label="Back to archive">&larr; BACK TO ARCHIVE</button>' +
+    '<button class="timeline-close" aria-label="' + t('Back to archive') + '">&larr; ' + t('BACK TO ARCHIVE') + '</button>' +
     '<iframe class="timeline-frame" src="fremde/timeline.html" title="Shared History Timeline" loading="lazy"></iframe>';
   const close = () => ov.remove();
   ov.querySelector('.timeline-close').addEventListener('click', close);
@@ -401,7 +401,7 @@ function openDossierOverlay() {
   const ov = document.createElement('div');
   ov.className = 'timeline-overlay';
   ov.innerHTML =
-    '<button class="timeline-close" aria-label="Back to archive">&larr; BACK TO ARCHIVE</button>' +
+    '<button class="timeline-close" aria-label="' + t('Back to archive') + '">&larr; ' + t('BACK TO ARCHIVE') + '</button>' +
     '<iframe class="timeline-frame" src="fremde/dossier.html" title="El Kapıları — Timeline + Dossier" loading="lazy"></iframe>';
   const close = () => ov.remove();
   ov.querySelector('.timeline-close').addEventListener('click', close);

@@ -89,7 +89,7 @@ function renderContact() {
 
   const label = document.createElement('div');
   label.className = 'sec-label sec-label--home';
-  label.textContent = 'Contact';
+  label.textContent = t('Contact');
   label.addEventListener('click', goHome);
   el.appendChild(label);
 
@@ -101,11 +101,11 @@ function renderContact() {
   const formWrap = document.createElement('div');
   formWrap.innerHTML = `
     <div class="contact-form">
-      <input type="text"  class="cf-input" id="cf-name"    placeholder="Name" />
-      <input type="email" class="cf-input" id="cf-email"   placeholder="Email" />
-      <input type="text"  class="cf-input" id="cf-subject" placeholder="Subject" />
-      <textarea           class="cf-input cf-textarea" id="cf-message" placeholder="Message" rows="5"></textarea>
-      <button class="cf-btn" id="cf-submit">Send</button>
+      <input type="text"  class="cf-input" id="cf-name"    placeholder="${t('Name')}" />
+      <input type="email" class="cf-input" id="cf-email"   placeholder="${t('Email')}" />
+      <input type="text"  class="cf-input" id="cf-subject" placeholder="${t('Subject')}" />
+      <textarea           class="cf-input cf-textarea" id="cf-message" placeholder="${t('Message')}" rows="5"></textarea>
+      <button class="cf-btn" id="cf-submit">${t('Send')}</button>
     </div>
   `;
   ciContent.appendChild(formWrap);
@@ -133,11 +133,11 @@ function renderContact() {
 
     const keyEl = document.createElement('span');
     keyEl.className = 'contact-key';
-    keyEl.textContent = r.key;
+    keyEl.textContent = t(r.key);
 
     const valEl = document.createElement(r.tag);
     valEl.className = 'contact-val';
-    valEl.textContent = r.getText();
+    valEl.textContent = t(r.getText());
     if (r.getHref) valEl.href = r.getHref();
     if (r.target)  valEl.target = r.target;
 
@@ -159,9 +159,9 @@ function renderContact() {
         <a class="dl-btn" href="assets/LongCV_DE_UlasYener.pdf" download>LONG CV DE</a>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;">
-        <a class="dl-btn" href="assets/ArchPortfolio_UlasYener.pdf" download>Architectural Portfolio</a>
-        <a class="dl-btn" href="files/portfolio-artistic.pdf" download>Artistic Portfolio</a>
-        <a class="dl-btn" href="files/portfolio-academic.pdf" download>Academic Portfolio</a>
+        <a class="dl-btn" href="assets/ArchPortfolio_UlasYener.pdf" download>${t('Architectural Portfolio')}</a>
+        <a class="dl-btn" href="files/portfolio-artistic.pdf" download>${t('Artistic Portfolio')}</a>
+        <a class="dl-btn" href="files/portfolio-academic.pdf" download>${t('Academic Portfolio')}</a>
       </div>
     </div>
   `;
@@ -230,7 +230,7 @@ function renderContact() {
 
     const groupLabel = document.createElement('div');
     groupLabel.style.cssText = 'font-family:var(--f-mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(0,0,0,0.32);margin-bottom:8px;';
-    groupLabel.textContent = group.label;
+    groupLabel.textContent = t(group.label);
     groupEl.appendChild(groupLabel);
 
     const btnWrap = document.createElement('div');
@@ -242,6 +242,7 @@ function renderContact() {
       a.href = l.href;
       a.target = '_blank';
       a.textContent = l.label;
+      a.lang = 'en'; // marka adları Türkçe büyük harf kuralına (İ) girmesin
       btnWrap.appendChild(a);
     });
 
@@ -251,8 +252,8 @@ function renderContact() {
 
   const list = document.createElement('div');
   list.className = 'category-list';
-  list.appendChild(makeAccordion('Contact & Info', ciContent, false));
-  list.appendChild(makeAccordion('Social', socialContent, false));
+  list.appendChild(makeAccordion(t('Contact & Info'), ciContent, false));
+  list.appendChild(makeAccordion(t('Social'), socialContent, false));
   el.appendChild(list);
 
   root.appendChild(el);
@@ -269,12 +270,12 @@ async function handleContactSubmit() {
   const message = document.getElementById('cf-message')?.value.trim();
 
   if (!name || !email || !message) {
-    btn.textContent = 'Fill in required fields';
-    setTimeout(() => { btn.textContent = 'Send'; }, 2000);
+    btn.textContent = t('Fill in required fields');
+    setTimeout(() => { btn.textContent = t('Send'); }, 2000);
     return;
   }
 
-  btn.textContent = 'Sending…';
+  btn.textContent = t('Sending…');
   btn.disabled = true;
 
   try {
@@ -285,14 +286,14 @@ async function handleContactSubmit() {
     });
 
     if (res.ok) {
-      btn.textContent = 'Sent —';
+      btn.textContent = t('Sent —');
       document.querySelectorAll('.cf-input').forEach(i => { i.disabled = true; });
     } else {
-      btn.textContent = 'Error — try again';
+      btn.textContent = t('Error — try again');
       btn.disabled = false;
     }
   } catch {
-    btn.textContent = 'Error — try again';
+    btn.textContent = t('Error — try again');
     btn.disabled = false;
   }
 }

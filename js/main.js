@@ -9,7 +9,7 @@ function initHeroScramble() {
   const subEl  = document.getElementById('sub');
 
   const nameFinal = 'ULA\u015e YENER';
-  const subFinal  = 'Architect \u00b7 Media Artist \u00b7 PhD Researcher';
+  const subFinal  = t('Architect \u00b7 Media Artist \u00b7 PhD Researcher');
 
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' +
                 '\u2022\u2013\u2014\u00b7\u00d7\u25a0\u25b2\u25cf' +

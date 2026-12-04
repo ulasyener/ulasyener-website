@@ -163,7 +163,7 @@ function renderAbout() {
 
   const label = document.createElement('div');
   label.className = 'sec-label sec-label--home';
-  label.textContent = 'About';
+  label.textContent = t('About');
   label.addEventListener('click', goHome);
   el.appendChild(label);
 
@@ -174,7 +174,7 @@ function renderAbout() {
     const item = document.createElement('div');
     item.className = 'category-item accordion-item';
     item.innerHTML = `
-      <div class="cat-label">${s.label}</div>
+      <div class="cat-label">${t(s.label)}</div>
       <div class="cat-arrow accordion-arrow">&#x002B;</div>
       <div class="accordion-body"></div>
     `;
@@ -187,7 +187,7 @@ function renderAbout() {
   const aowItem = document.createElement('div');
   aowItem.className = 'category-item accordion-item';
   aowItem.innerHTML = `
-    <div class="cat-label">Area of Work</div>
+    <div class="cat-label">${t('Area of Work')}</div>
     <div class="cat-arrow accordion-arrow">&#x002B;</div>
     <div class="accordion-body"></div>
   `;
@@ -224,8 +224,8 @@ function renderAbout() {
       ];
       body.innerHTML = `<div class="accordion-content">${areas.map(a => `
         <div class="about-row">
-          <div class="about-period" style="font-family:var(--f-mono);font-size:11px;font-weight:700;text-transform:uppercase;color:rgba(0,0,0,0.55);letter-spacing:.06em;">${a.label}</div>
-          <div class="about-detail"><div class="about-sub">${a.desc}</div></div>
+          <div class="about-period" style="font-family:var(--f-mono);font-size:11px;font-weight:700;text-transform:uppercase;color:rgba(0,0,0,0.55);letter-spacing:.06em;">${t(a.label)}</div>
+          <div class="about-detail"><div class="about-sub">${t(a.desc)}</div></div>
         </div>`).join('')}</div>`;
       body.style.maxHeight = body.scrollHeight + 'px';
     }
@@ -238,16 +238,16 @@ function renderAbout() {
   const dlItem = document.createElement('div');
   dlItem.className = 'category-item';
   dlItem.innerHTML = `
-    <div class="cat-label">Download</div>
+    <div class="cat-label">${t('Download')}</div>
     <div class="download-btns" style="display:flex;flex-direction:column;gap:6px;">
       <div style="display:flex;flex-wrap:wrap;gap:6px;">
-        <a class="dl-btn" href="assets/ArchitectureCV_DE_EN_UlasYener.pdf" download>Architecture CV (DE-EN)</a>
-        <a class="dl-btn" href="assets/AcademicMediaCV_DE_EN_UlasYener.pdf" download>Academic Media CV (DE-EN)</a>
-        <a class="dl-btn" href="assets/PracticeList_DE_EN_UlasYener.pdf" download>Practice List (DE-EN)</a>
+        <a class="dl-btn" href="assets/ArchitectureCV_DE_EN_UlasYener.pdf" download>${t('Architecture CV (DE-EN)')}</a>
+        <a class="dl-btn" href="assets/AcademicMediaCV_DE_EN_UlasYener.pdf" download>${t('Academic Media CV (DE-EN)')}</a>
+        <a class="dl-btn" href="assets/PracticeList_DE_EN_UlasYener.pdf" download>${t('Practice List (DE-EN)')}</a>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;">
-        <a class="dl-btn" href="assets/ArchPortfolio_UlasYener.pdf" download>Architecture Portfolio</a>
-        <a class="dl-btn" href="assets/MediaArtPortfolio_UlasYener.pdf" download>Media Art Portfolio</a>
+        <a class="dl-btn" href="assets/ArchPortfolio_UlasYener.pdf" download>${t('Architecture Portfolio')}</a>
+        <a class="dl-btn" href="assets/MediaArtPortfolio_UlasYener.pdf" download>${t('Media Art Portfolio')}</a>
       </div>
     </div>
   `;
@@ -303,8 +303,8 @@ function getAboutContent(sectionId) {
   if (sectionId === 'bio') {
     return `
       <div class="accordion-content">
-        <p style="font-family:'DM Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.01em;text-transform:none;line-height:1.85;color:rgba(0,0,0,0.68);">Ulas Yener is an architect, 3D artist, and interdisciplinary media researcher based in Germany. With nearly fifteen years of experience in architecture, visualization, and digital media production, his practice combines spatial design with moving images, photography, sound, and immersive technologies. His work explores memory, migration, and cultural narratives through documentary practices, archives, and interactive storytelling, creating experiences that move between physical and virtual spaces.</p>
-        <p style="margin-top:16px;font-family:'DM Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.01em;text-transform:none;line-height:1.85;color:rgba(0,0,0,0.68);">Alongside his professional work in architecture and visualization, he develops artistic and research-based projects that investigate new forms of storytelling and the relationship between media, memory, and space.</p>
+        <p style="font-family:'DM Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.01em;text-transform:none;line-height:1.85;color:rgba(0,0,0,0.68);">${t('about.bio.1', `Ulas Yener is an architect, 3D artist, and interdisciplinary media researcher based in Germany. With nearly fifteen years of experience in architecture, visualization, and digital media production, his practice combines spatial design with moving images, photography, sound, and immersive technologies. His work explores memory, migration, and cultural narratives through documentary practices, archives, and interactive storytelling, creating experiences that move between physical and virtual spaces.`)}</p>
+        <p style="margin-top:16px;font-family:'DM Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.01em;text-transform:none;line-height:1.85;color:rgba(0,0,0,0.68);">${t('about.bio.2', `Alongside his professional work in architecture and visualization, he develops artistic and research-based projects that investigate new forms of storytelling and the relationship between media, memory, and space.`)}</p>
       </div>`;
   }
 
@@ -318,10 +318,10 @@ function getAboutContent(sectionId) {
     ];
     return `<div class="accordion-content">${items.map(it => `
       <div class="about-row">
-        <div class="about-period">${it.period}</div>
+        <div class="about-period">${tLoc(it.period)}</div>
         <div class="about-detail">
-          <div class="about-title">${it.title}</div>
-          <div class="about-sub">${it.sub}</div>
+          <div class="about-title">${t(it.title)}</div>
+          <div class="about-sub">${tLoc(it.sub)}</div>
         </div>
       </div>`).join('')}</div>`;
   }
@@ -338,10 +338,10 @@ function getAboutContent(sectionId) {
     ];
     return `<div class="accordion-content">${items.map(it => `
       <div class="about-row">
-        <div class="about-period">${it.period}</div>
+        <div class="about-period">${tLoc(it.period)}</div>
         <div class="about-detail">
-          <div class="about-title">${it.title}</div>
-          <div class="about-sub">${it.sub}</div>
+          <div class="about-title">${t(it.title)}</div>
+          <div class="about-sub">${tLoc(it.sub)}</div>
         </div>
       </div>`).join('')}</div>`;
   }
@@ -358,10 +358,10 @@ function getAboutContent(sectionId) {
     ];
     return `<div class="accordion-content">${items.map(it => `
       <div class="about-row">
-        <div class="about-period">${it.period}</div>
+        <div class="about-period">${tLoc(it.period)}</div>
         <div class="about-detail">
-          <div class="about-title">${it.title}</div>
-          <div class="about-sub">${it.sub}</div>
+          <div class="about-title">${t(it.title)}</div>
+          <div class="about-sub">${tLoc(it.sub)}</div>
         </div>
       </div>`).join('')}</div>`;
   }
@@ -373,15 +373,15 @@ function getAboutContent(sectionId) {
       ${firms.map(f => `
         <div class="practice-firm">
           <div class="practice-firm-header">
-            <div class="practice-firm-name">${f.name}</div>
-            <div class="practice-firm-meta">${f.role} · ${f.period}</div>
+            <div class="practice-firm-name">${t(f.name)}</div>
+            <div class="practice-firm-meta">${t(f.role)} · ${tLoc(f.period)}</div>
           </div>
           ${f.projects.map(p => `
             <div class="practice-row${p.projectId ? ' is-link' : ''}" ${p.projectId ? `data-pid="${p.projectId}"` : ''}>
               <div class="practice-year">${p.year}</div>
               <div>
-                <div class="practice-proj-name">${p.project}${p.projectId ? ' <span class="practice-row-arrow">→</span>' : ''}</div>
-                <div class="practice-proj-meta">${p.type} · ${p.location}</div>
+                <div class="practice-proj-name">${t(p.project)}${p.projectId ? ' <span class="practice-row-arrow">→</span>' : ''}</div>
+                <div class="practice-proj-meta">${t(p.type)} · ${tLoc(p.location)}</div>
               </div>
             </div>`).join('')}
         </div>`).join('')}
@@ -399,12 +399,12 @@ function getAboutContent(sectionId) {
     ];
     return `<div class="accordion-content">${categories.map(cat => `
       <div class="about-row">
-        <div class="about-period">${cat.label}</div>
+        <div class="about-period">${t(cat.label)}</div>
         <div class="about-detail">
           <div class="about-sub">${cat.items.join(', ')}</div>
         </div>
       </div>`).join('')}</div>`;
   }
 
-  return `<div class="accordion-content"><p>— coming soon —</p></div>`;
+  return `<div class="accordion-content"><p>${t('— coming soon —')}</p></div>`;
 }

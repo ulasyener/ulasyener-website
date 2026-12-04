@@ -1,7 +1,9 @@
 // ─── WORKS ────────────────────────────────────────────────────────────────
-let _worksData = null;
+let _worksRaw  = null;
+let _worksData = null; // aktif dile göre çevrilmiş kopya (dil değişince sıfırlanır)
 async function getWorksData() {
-  if (!_worksData) _worksData = await fetch('data/works.json').then(r => r.json());
+  if (!_worksRaw) _worksRaw = await fetch('data/works.json').then(r => r.json());
+  if (!_worksData) _worksData = localizeWorks(_worksRaw);
   return _worksData;
 }
 
@@ -95,14 +97,14 @@ async function renderWorks(view) {
   const el = document.createElement('div');
   el.className = 'panel';
 
-  el.appendChild(makePanelNav([{ label: 'Works' }]));
+  el.appendChild(makePanelNav([{ label: t('Works') }]));
 
   const headerRow = document.createElement('div');
   headerRow.className = 'works-header-row';
 
   const label = document.createElement('div');
   label.className = 'sec-label sec-label--home';
-  label.textContent = 'Works';
+  label.textContent = t('Works');
   label.addEventListener('click', goHome);
   headerRow.appendChild(label);
 
@@ -112,7 +114,7 @@ async function renderWorks(view) {
   WORKS_VIEWS.forEach(v => {
     const btn = document.createElement('span');
     btn.className = 'view-toggle-btn' + (view === v ? ' active' : '');
-    btn.textContent = WORKS_VIEW_LABELS[v];
+    btn.textContent = t(WORKS_VIEW_LABELS[v]);
     btn.addEventListener('click', () => {
       if (view === v) return;
       clearPanel();
@@ -169,7 +171,7 @@ async function showCategory(categoryId) {
       el.className = 'panel panel-grid';
 
       el.appendChild(makePanelNav([
-        { label: 'Works', action: () => showSection('works') },
+        { label: t('Works'), action: () => showSection('works') },
         { label: cat.label }
       ]));
 
@@ -184,13 +186,13 @@ async function showCategory(categoryId) {
       if (cat.projects.length === 0) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
-        empty.textContent = '— coming soon —';
+        empty.textContent = t('— coming soon —');
         el.appendChild(empty);
         return;
       }
 
       const projects = (await Promise.all(
-        cat.projects.map(pid => fetch(`data/projects/${pid}.json`).then(r => r.json()).catch(() => null))
+        cat.projects.map(pid => fetchProject(pid).catch(() => null))
       )).filter(Boolean);
 
       window.grid3d = showProjectGrid(projects, (proj) => {
@@ -212,7 +214,7 @@ async function showCategory(categoryId) {
     el.className = 'panel';
 
     el.appendChild(makePanelNav([
-      { label: 'Works', action: () => showSection('works') },
+      { label: t('Works'), action: () => showSection('works') },
       { label: cat.label }
     ]));
 
@@ -266,7 +268,7 @@ async function _navigateToProject(projectId) {
 
       runGlitch(async () => {
         clearPanel();
-        const proj = await fetch(`data/projects/${projectId}.json`).then(r => r.json());
+        const proj = await fetchProject(projectId);
         navState.subcategory = sub.id;
         navState.project     = projectId;
 
@@ -278,7 +280,7 @@ async function _navigateToProject(projectId) {
         el.className = 'panel panel-grid';
 
         const navItems = [
-          { label: 'Works',   action: () => showSection('works') },
+          { label: t('Works'),   action: () => showSection('works') },
           { label: cat.label, action: () => showCategory(cat.id) },
         ];
         if (parentSub) {
@@ -333,7 +335,7 @@ function showPracticeTable(categoryId, subcategoryId, catLabel, subLabel) {
     el.className = 'panel';
 
     el.appendChild(makePanelNav([
-      { label: 'Works',  action: () => showSection('works') },
+      { label: t('Works'),  action: () => showSection('works') },
       { label: catLabel, action: () => showCategory(categoryId) },
       { label: subLabel }
     ]));
@@ -354,8 +356,8 @@ function showPracticeTable(categoryId, subcategoryId, catLabel, subLabel) {
       const header = document.createElement('div');
       header.className = 'practice-firm-header';
       header.innerHTML = `
-        <div class="practice-firm-name">${f.name}</div>
-        <div class="practice-firm-meta">${f.role} · ${f.period}</div>
+        <div class="practice-firm-name">${t(f.name)}</div>
+        <div class="practice-firm-meta">${t(f.role)} · ${tLoc(f.period)}</div>
       `;
       firmEl.appendChild(header);
 
@@ -369,8 +371,8 @@ function showPracticeTable(categoryId, subcategoryId, catLabel, subLabel) {
 
         const detailEl = document.createElement('div');
         detailEl.innerHTML = `
-          <div class="practice-proj-name">${p.project}${p.projectId ? ' <span class="practice-row-arrow">→</span>' : ''}</div>
-          <div class="practice-proj-meta">${p.type} · ${p.location}</div>
+          <div class="practice-proj-name">${t(p.project)}${p.projectId ? ' <span class="practice-row-arrow">→</span>' : ''}</div>
+          <div class="practice-proj-meta">${t(p.type)} · ${tLoc(p.location)}</div>
         `;
 
         row.appendChild(yearEl);
@@ -410,7 +412,7 @@ async function showNestedSubcategory(categoryId, parentSubId, nestedSubId) {
     el.className = 'panel panel-grid';
 
     el.appendChild(makePanelNav([
-      { label: 'Works',          action: () => showSection('works') },
+      { label: t('Works'),          action: () => showSection('works') },
       { label: cat.label,        action: () => showCategory(categoryId) },
       { label: parentSub.label,  action: () => showSubcategory(categoryId, parentSubId) },
       { label: sub.label }
@@ -427,13 +429,13 @@ async function showNestedSubcategory(categoryId, parentSubId, nestedSubId) {
     if (!sub.projects || sub.projects.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'empty-state';
-      empty.textContent = '— coming soon —';
+      empty.textContent = t('— coming soon —');
       el.appendChild(empty);
       return;
     }
 
     const projects = (await Promise.all(
-      sub.projects.map(pid => fetch(`data/projects/${pid}.json`).then(r => r.json()).catch(() => null))
+      sub.projects.map(pid => fetchProject(pid).catch(() => null))
     )).filter(Boolean);
 
     window.grid3d = showProjectGrid(projects, (proj) => {
@@ -455,7 +457,7 @@ function openPhotoGridNested(project, categoryId, parentSubId, nestedSubId, catL
       existingNav.innerHTML = '';
 
       [
-        { text: '← Works',        fn: () => showSection('works') },
+        { text: '← ' + t('Works'),        fn: () => showSection('works') },
         { text: '← ' + catLabel,  fn: () => showCategory(categoryId) },
         { text: '← ' + parentSubLabel, fn: () => showSubcategory(categoryId, parentSubId) },
         { text: '← ' + subLabel,  fn: () => showNestedSubcategory(categoryId, parentSubId, nestedSubId) },
@@ -522,7 +524,7 @@ async function showSubcategory(categoryId, subcategoryId) {
       el.className = 'panel';
 
       el.appendChild(makePanelNav([
-        { label: 'Works',   action: () => showSection('works') },
+        { label: t('Works'),   action: () => showSection('works') },
         { label: cat.label, action: () => showCategory(categoryId) },
         { label: sub.label }
       ]));
@@ -564,7 +566,7 @@ async function showSubcategory(categoryId, subcategoryId) {
     el.className = 'panel panel-grid';
 
     el.appendChild(makePanelNav([
-      { label: 'Works',   action: () => showSection('works') },
+      { label: t('Works'),   action: () => showSection('works') },
       { label: cat.label, action: () => showCategory(categoryId) },
       { label: sub.label }
     ]));
@@ -580,13 +582,13 @@ async function showSubcategory(categoryId, subcategoryId) {
     if (sub.projects.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'empty-state';
-      empty.textContent = '— coming soon —';
+      empty.textContent = t('— coming soon —');
       el.appendChild(empty);
       return;
     }
 
     const projects = (await Promise.all(
-      sub.projects.map(pid => fetch(`data/projects/${pid}.json`).then(r => r.json()).catch(() => null))
+      sub.projects.map(pid => fetchProject(pid).catch(() => null))
     )).filter(Boolean);
 
     window.grid3d = showProjectGrid(projects, (proj) => {
@@ -612,7 +614,7 @@ function openPhotoGrid(project, categoryId, subcategoryId, catLabel, subLabel) {
 
       const backWorks = document.createElement('span');
       backWorks.className   = 'back-btn';
-      backWorks.textContent = '← Works';
+      backWorks.textContent = '← ' + t('Works');
       backWorks.addEventListener('click', () => runGlitch(() => showSection('works')));
       existingNav.appendChild(backWorks);
 
@@ -670,21 +672,21 @@ function showRadio(categoryId, catLabel) {
     el.className = 'panel';
 
     el.appendChild(makePanelNav([
-      { label: 'Works',   action: () => showSection('works') },
+      { label: t('Works'),   action: () => showSection('works') },
       { label: catLabel,  action: () => showCategory(categoryId) },
-      { label: 'Radio' }
+      { label: t('Radio') }
     ]));
 
     const label = document.createElement('div');
     label.className = 'sec-label sec-label--home';
-    label.textContent = 'Radio';
+    label.textContent = t('Radio');
     label.addEventListener('click', () => runGlitch(() => showCategory(categoryId)));
     el.appendChild(label);
 
     const radioSections = [
-      { id: 'live',    label: 'Live',    desc: 'Live radio broadcasts and streaming sessions.' },
-      { id: 'archive', label: 'Archive', desc: 'Archival recordings from past broadcasts and sessions.' },
-      { id: 'pirate',  label: 'Pirate',  desc: 'Recordings and transmissions from independent pirate radio platforms.' }
+      { id: 'live',    label: t('Live'),    desc: t('Live radio broadcasts and streaming sessions.') },
+      { id: 'archive', label: t('Archive'), desc: t('Archival recordings from past broadcasts and sessions.') },
+      { id: 'pirate',  label: t('Pirate'),  desc: t('Recordings and transmissions from independent pirate radio platforms.') }
     ];
 
     const list = document.createElement('div');
@@ -717,9 +719,9 @@ function showRadioSection(section, categoryId, catLabel) {
     el.className = 'panel';
 
     el.appendChild(makePanelNav([
-      { label: 'Works',   action: () => showSection('works') },
+      { label: t('Works'),   action: () => showSection('works') },
       { label: catLabel,  action: () => showCategory(categoryId) },
-      { label: 'Radio',   action: () => showRadio(categoryId, catLabel) },
+      { label: t('Radio'),   action: () => showRadio(categoryId, catLabel) },
       { label: section.label }
     ]));
 
@@ -731,7 +733,7 @@ function showRadioSection(section, categoryId, catLabel) {
 
     const empty = document.createElement('div');
     empty.className = 'empty-state';
-    empty.textContent = '— coming soon —';
+    empty.textContent = t('— coming soon —');
     el.appendChild(empty);
 
     root.appendChild(el);
