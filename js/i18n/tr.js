@@ -7,7 +7,7 @@ window.I18N_DICT.tr = {
   'Architect · Media Artist · PhD Researcher': 'Mimar · Medya Sanatçısı · Doktora Araştırmacısı',
   'Works':    'Çalışmalar',
   'Academic': 'Araştırma',
-  'About':    'Hakkımda',
+  'About':    'Profil',
   'Contact':  'İletişim',
   'Email':    'E-posta',
 
