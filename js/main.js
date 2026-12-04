@@ -11,7 +11,7 @@ function initHeroScramble() {
   // Ş yerine S + altında x/o/+/- işaretlerinden oluşan küçük animasyon
   const nameFinal = 'ULAS YENER';
   const S_INDEX   = 3;               // nameFinal içinde S'nin yeri
-  const MARK_FINAL = 'x';            // animasyonun son hali: '-' ya da 'x'
+  const MARK_FINAL = '-';            // animasyonun son hali: '-' ya da 'x'
   nameEl.setAttribute('aria-label', 'Ula\u015f Yener');
   const subFinal  = t('Architect \u00b7 Media Artist \u00b7 PhD Researcher');
 
@@ -78,11 +78,11 @@ function animateMark(el, finalGlyph) {
   if (!el) return;
   const glyphs = Object.keys(MARK_SHAPES);
   const final  = MARK_SHAPES[finalGlyph] ? finalGlyph : '-';
-  let delay = 30;                    // başlangıç hızı (ms) — küçük = hızlı
+  let delay = 20;                    // başlangıç hızı (ms) — küçük = hızlı
   let last  = '';
   function tick() {
     if (!document.body.contains(el)) return;
-    if (delay > 200) { el.innerHTML = markSvg(final); return; }
+    if (delay > 160) { el.innerHTML = markSvg(final); return; }
     let g;
     do { g = glyphs[Math.floor(Math.random() * glyphs.length)]; } while (g === last);
     last = g;
