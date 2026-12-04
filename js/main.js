@@ -62,20 +62,31 @@ function initHeroScramble() {
   scramble(subEl,  subFinal,  3000, 900, isFirstLoad);
 }
 
-// S altındaki işaret: x / o / + / - arasında giderek yavaşlayarak döner, MARK_FINAL'da durur
+// S altındaki işaret: geometrik − × + ○ (SVG, eşit çizgi kalınlığı)
+// giderek yavaşlayarak döner, MARK_FINAL'da durur ('-' ya da 'x')
+const MARK_SHAPES = {
+  '-': '<line x1="1" y1="5" x2="9" y2="5"/>',
+  '+': '<line x1="1" y1="5" x2="9" y2="5"/><line x1="5" y1="1" x2="5" y2="9"/>',
+  'x': '<line x1="2" y1="2" x2="8" y2="8"/><line x1="8" y1="2" x2="2" y2="8"/>',
+  'o': '<circle cx="5" cy="5" r="3.6"/>'
+};
+function markSvg(key) {
+  return '<svg viewBox="0 0 10 10" aria-hidden="true">' + MARK_SHAPES[key] + '</svg>';
+}
+
 function animateMark(el, finalGlyph) {
   if (!el) return;
-  const glyphs = ['x', 'o', '+', '-'];
-  const final  = finalGlyph || '-';
+  const glyphs = Object.keys(MARK_SHAPES);
+  const final  = MARK_SHAPES[finalGlyph] ? finalGlyph : '-';
   let delay = 45;
   let last  = '';
   function tick() {
     if (!document.body.contains(el)) return;
-    if (delay > 260) { el.textContent = final; return; }
+    if (delay > 260) { el.innerHTML = markSvg(final); return; }
     let g;
     do { g = glyphs[Math.floor(Math.random() * glyphs.length)]; } while (g === last);
     last = g;
-    el.textContent = g;
+    el.innerHTML = markSvg(g);
     delay *= 1.14;
     setTimeout(tick, delay);
   }

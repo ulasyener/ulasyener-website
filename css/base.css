@@ -163,21 +163,26 @@ letter-spacing: .28em;
   #lang-switch a, #lang-switch span { font-size: 9px; letter-spacing: .15em; }
 }
 
-/* ─── İsimdeki S altı işaret (x / o / + / -) ─────────────────────────── */
+/* ─── İsimdeki S altı işaret (geometrik − × + ○) ─────────────────────── */
 #name { --name-ls: .38em; }
 .s-mark { position: relative; display: inline-block; }
 .s-mark-glyph {
   position: absolute;
-  top: 88%;
+  top: 80%;                    /* S'ye yakınlık — artırırsan aşağı iner */
   left: 0;
-  right: calc(var(--name-ls) / 0.42);  /* harf aralığını düş (font-size .42em'e göre ölçeklenmiş) — işaret S'nin tam altında ortalanır */
-  text-align: center;
-  font-size: .42em;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1;
-  color: inherit;
+  right: var(--name-ls);       /* harf aralığını düş — işaret S'nin tam altında ortalanır */
+  display: flex;
+  justify-content: center;
   pointer-events: none;
+}
+.s-mark-glyph svg {
+  width: .28em;                /* işaret boyutu */
+  height: .28em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;           /* kalınlık — 10 birimlik kutuda */
+  stroke-linecap: butt;
+  overflow: visible;
 }
 @media (max-width: 768px) { #name { --name-ls: .28em; } }
 @media (max-width: 480px) { #name { --name-ls: .22em; } }
