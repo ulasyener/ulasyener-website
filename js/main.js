@@ -8,7 +8,11 @@ function initHeroScramble() {
   const nameEl = document.getElementById('name');
   const subEl  = document.getElementById('sub');
 
-  const nameFinal = 'ULA\u015e YENER';
+  // Ş yerine S + altında x/o/+/- işaretlerinden oluşan küçük animasyon
+  const nameFinal = 'ULAS YENER';
+  const S_INDEX   = 3;               // nameFinal içinde S'nin yeri
+  const MARK_FINAL = '-';            // animasyonun son hali: '-' ya da 'x'
+  nameEl.setAttribute('aria-label', 'Ula\u015f Yener');
   const subFinal  = t('Architect \u00b7 Media Artist \u00b7 PhD Researcher');
 
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' +
@@ -18,7 +22,7 @@ function initHeroScramble() {
                 '\u03b1\u03b2\u03b3\u03a3\u03a9\u0394\u03a6' +
                 '.-/+=[]:;!?#%&';
 
-  function scramble(el, finalText, duration, delay, fadeIn) {
+  function scramble(el, finalText, duration, delay, fadeIn, onDone) {
     if (fadeIn) {
       el.style.opacity = '0';
       el.style.transition = 'opacity 0.3s ease';
@@ -40,7 +44,7 @@ function initHeroScramble() {
         }
         el.textContent = out;
         step++;
-        if (step > steps) { el.textContent = finalText; clearInterval(iv); }
+        if (step > steps) { el.textContent = finalText; clearInterval(iv); if (onDone) onDone(); }
       }, 30);
     }, delay);
   }
@@ -48,8 +52,34 @@ function initHeroScramble() {
   const isFirstLoad = !nameEl.dataset.scrambled;
   nameEl.dataset.scrambled = '1';
 
-  scramble(nameEl, nameFinal, 3200, 400, isFirstLoad);
+  scramble(nameEl, nameFinal, 3200, 400, isFirstLoad, () => {
+    nameEl.innerHTML =
+      nameFinal.slice(0, S_INDEX) +
+      '<span class="s-mark">' + nameFinal[S_INDEX] + '<span class="s-mark-glyph"></span></span>' +
+      nameFinal.slice(S_INDEX + 1);
+    animateMark(nameEl.querySelector('.s-mark-glyph'), MARK_FINAL);
+  });
   scramble(subEl,  subFinal,  3000, 900, isFirstLoad);
+}
+
+// S altındaki işaret: x / o / + / - arasında giderek yavaşlayarak döner, MARK_FINAL'da durur
+function animateMark(el, finalGlyph) {
+  if (!el) return;
+  const glyphs = ['x', 'o', '+', '-'];
+  const final  = finalGlyph || '-';
+  let delay = 45;
+  let last  = '';
+  function tick() {
+    if (!document.body.contains(el)) return;
+    if (delay > 260) { el.textContent = final; return; }
+    let g;
+    do { g = glyphs[Math.floor(Math.random() * glyphs.length)]; } while (g === last);
+    last = g;
+    el.textContent = g;
+    delay *= 1.14;
+    setTimeout(tick, delay);
+  }
+  tick();
 }
 
 function initGrain() {
