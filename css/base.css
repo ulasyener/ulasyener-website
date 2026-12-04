@@ -180,7 +180,7 @@ letter-spacing: .28em;
   height: .28em;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.7;           /* kalınlık — 10 birimlik kutuda */
+  stroke-width: 2.3;           /* kalınlık — 10 birimlik kutuda */
   stroke-linecap: butt;
   overflow: visible;
 }
