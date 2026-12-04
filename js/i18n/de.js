@@ -6,7 +6,7 @@ window.I18N_DICT.de = {
   // ── Kimlik / ana menü ──────────────────────────────────────────────────
   'Architect · Media Artist · PhD Researcher': 'Architekt · Medienkünstler · Doktorand',
   'Works':    'Arbeiten',
-  'Academic': 'Akademisch',
+  'Academic': 'Forschung',
   'About':    'Über mich',
   'Contact':  'Kontakt',
   'Email':    'E-Mail',

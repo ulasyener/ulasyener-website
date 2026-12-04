@@ -6,7 +6,7 @@ window.I18N_DICT.tr = {
   // ── Kimlik / ana menü ──────────────────────────────────────────────────
   'Architect · Media Artist · PhD Researcher': 'Mimar · Medya Sanatçısı · Doktora Araştırmacısı',
   'Works':    'İşler',
-  'Academic': 'Akademik',
+  'Academic': 'Araştırma',
   'About':    'Hakkımda',
   'Contact':  'İletişim',
   'Email':    'E-posta',
