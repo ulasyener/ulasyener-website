@@ -248,6 +248,7 @@ function renderAbout() {
       <div style="display:flex;flex-wrap:wrap;gap:6px;">
         <a class="dl-btn" href="assets/ArchPortfolio_UlasYener.pdf" download>${t('Architecture Portfolio')}</a>
         <a class="dl-btn" href="assets/MediaArtPortfolio_UlasYener.pdf" download>${t('Media Art Portfolio')}</a>
+        <a class="dl-btn" href="assets/DigitalDesignPortfolio_EN_UlasYener.pdf" download>${t('Digital Design Portfolio EN')}</a>
       </div>
     </div>
   `;
